@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deniz Kuşadası | Fine Dining Seafood Menu</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Deniz Kuşadası - Fine dining deniz ürünleri restoranının seçkin menüsü. Ege otlu ahtapot carpaccio, lakerda, deniz tarağı ve taze lezzetler.">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Google Fonts: Playfair Display (headings) & Montserrat (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    /* -------------------------------------------------------------
+       1. DESIGN SYSTEM & VARIABLES
+       ------------------------------------------------------------- */
+    :root {
+      --color-bg: #071018;
+      --color-bg-gradient: radial-gradient(circle at top, #0f2233 0%, #071018 100%);
+      --color-accent: #C5A059;
+      --color-accent-hover: #d9b873;
+      --color-accent-light: rgba(197, 160, 89, 0.15);
+      --color-text-main: #EAEAEA;
+      --color-text-secondary: #9DA6B0;
+      --color-card-bg: rgba(18, 30, 43, 0.65);
+      --color-card-border: rgba(197, 160, 89, 0.15);
+      --color-glass-bg: rgba(7, 16, 24, 0.85);
+      
+      --font-headings: 'Playfair Display', serif;
+      --font-body: 'Montserrat', sans-serif;
+      
+      --shadow-soft: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      --shadow-gold: 0 0 20px rgba(197, 160, 89, 0.15);
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.2s ease;
+    }
+
+    /* -------------------------------------------------------------
+       2. RESET & BASE STYLES
+       ------------------------------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      background-image: var(--color-bg-gradient);
+      color: var(--color-text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Typography scale */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headings);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      font-weight: 300;
+    }
+
+    /* -------------------------------------------------------------
+       3. LAYOUT & MOBILE VIEWPORT CAP (Mobile-First Centered Container)
+       ------------------------------------------------------------- */
+    .app-container {
+      width: 100%;
+      max-width: 480px; /* Locked mobile viewport on desktop */
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-color: var(--color-bg);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+      border-left: 1px solid rgba(197, 160, 89, 0.08);
+      border-right: 1px solid rgba(197, 160, 89, 0.08);
+    }
+
+    /* Hide scrollbars but keep functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* -------------------------------------------------------------
+       4. HERO BANNER & RESTAURANT LOGO
+       ------------------------------------------------------------- */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.05);
+      filter: brightness(0.65) contrast(1.05);
+      animation: zoomIn 15s ease infinite alternate;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 16, 24, 0.2) 0%,
+        rgba(7, 16, 24, 0.7) 60%,
+        #071018 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .hero-logo {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 8px;
+      fill: var(--color-accent);
+      filter: drop-shadow(0 2px 8px rgba(197, 160, 89, 0.3));
+    }
+
+    .restaurant-title {
+      font-size: 2.6rem;
+      color: var(--color-text-main);
+      font-weight: 500;
+      margin-bottom: 2px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .restaurant-concept {
+      font-size: 0.75rem;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .restaurant-location {
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+      font-weight: 400;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .restaurant-location svg {
+      width: 12px;
+      height: 12px;
+      fill: var(--color-accent);
+    }
+
+    /* Decorative Divider Line */
+    .deco-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+      margin: 12px auto 0 auto;
+    }
+
+    /* -------------------------------------------------------------
+       5. FLOATING CONTROLS
+       ------------------------------------------------------------- */
+    .top-actions {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .action-btn-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(7, 16, 24, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      color: var(--color-text-main);
+    }
+
+    .action-btn-circle svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .action-btn-circle:active {
+      transform: scale(0.92);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    /* -------------------------------------------------------------
+       6. STICKY CATEGORIES BAR & SEARCH
+       ------------------------------------------------------------- */
+    .sticky-header-container {
+      position: sticky;
+      top: -1px;
+      z-index: 100;
+      background-color: var(--color-glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-card-border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .search-filter-section {
+      padding: 12px 16px 8px 16px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      background: rgba(18, 30, 43, 0.5);
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      border-radius: 22px;
+      padding: 0 16px 0 44px;
+      color: var(--color-text-main);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    .search-input::placeholder {
+      color: var(--color-text-secondary);
+      opacity: 0.7;
+    }
+
+    .search-input:focus {
+      border-color: var(--color-accent);
+      background: rgba(18, 30, 43, 0.8);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .search-icon-svg {
+      position: absolute;
+      left: 16px;
+      top: 13px;
+      width: 18px;
+      height: 18px;
+      fill: var(--color-text-secondary);
+      pointer-events: none;
+      transition: var(--transition-fast);
+    }
+
+    .search-input:focus + .search-icon-svg {
+      fill: var(--color-accent);
+    }
+
+    /* Quick Filter Pills */
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      padding: 8px 16px 12px 16px;
+      overflow-x: auto;
+    }
+
+    .filter-pill {
+      background: rgba(18, 30, 43, 0.4);
+      border: 1px solid rgba(197, 160, 89, 0.15);
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .filter-pill.active {
+      background: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+
+    /* Category Scroll Bar */
+    .categories-nav {
+      display: flex;
+      overflow-x: auto;
+      padding: 0 16px;
+      border-top: 1px solid rgba(197, 160, 89, 0.08);
+    }
+
+    .category-tab {
+      padding: 14px 16px;
+      color: var(--color-text-secondary);
+      font-family: var(--font-headings);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      position: relative;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .category-tab.active {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    .category-tab::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background-color: var(--color-accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .category-tab.active::after {
+      transform: scaleX(1);
+    }
+
+    /* -------------------------------------------------------------
+       7. MENU LIST SECTION
+       ------------------------------------------------------------- */
+    .menu-content {
+      padding: 16px 16px 120px 16px; /* High bottom padding for floating card */
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .category-section {
+      scroll-margin-top: 110px; /* Offset for sticky nav */
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    .category-header {
+      margin-bottom: 20px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      color: var(--color-accent);
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .category-line {
+      width: 40px;
+      height: 1px;
+      background-color: var(--color-accent);
+      margin: 8px auto 0 auto;
+      opacity: 0.5;
+    }
+
+    .menu-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Menu Item Card */
+    .menu-item {
+      background-color: var(--color-card-bg);
+      border: 1px solid var(--color-card-border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition-smooth);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu-item:hover, .menu-item:active {
+      border-color: rgba(197, 160, 89, 0.4);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .menu-item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .menu-item-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .menu-item-thumbnail {
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .drawer-hero-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border-bottom: 1.5px solid var(--color-accent);
+      display: none;
+    }
+
+
+    /* Luxury Printed Dotted Connectors */
+    .menu-item-header {
+      display: flex;
+      align-items: flex-end;
+      width: 100%;
+    }
+
+    .menu-item-name {
+      margin: 0;
+      font-family: var(--font-headings);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--color-text-main);
+      line-height: 1.2;
+      max-width: 72%;
+    }
+
+    .menu-item-leader {
+      flex-grow: 1;
+      border-bottom: 1px dotted rgba(197, 160, 89, 0.45);
+      margin: 0 10px;
+      margin-bottom: 4px;
+    }
+
+    .menu-item-price {
+      font-family: var(--font-headings);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--color-accent);
+      white-space: nowrap;
+    }
+
+    .menu-item-description {
+      font-size: 0.82rem;
+      color: var(--color-text-secondary);
+      line-height: 1.45;
+      padding-right: 28px; /* Leave space for select button */
+    }
+
+    .menu-item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .badges-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .badge-chef {
+      background: var(--color-accent-light);
+      border: 1px solid var(--color-accent);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .badge-allergen {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--color-text-secondary);
+    }
+
+    /* Wishlist Bookmark Button */
+    .select-item-btn {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(7, 16, 24, 0.4);
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      transition: var(--transition-fast);
+      z-index: 5;
+    }
+
+    .select-item-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      transition: var(--transition-fast);
+    }
+
+    .select-item-btn.selected {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-bg);
+      box-shadow: 0 0 10px rgba(197, 160, 89, 0.4);
+    }
+
+    .select-item-btn.selected svg {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .select-item-btn:active {
+      transform: scale(0.85);
+    }
+
+    /* Empty state */
+    .no-results-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--color-text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .no-results-state svg {
+      width: 48px;
+      height: 48px;
+      stroke: rgba(197, 160, 89, 0.4);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    /* -------------------------------------------------------------
+       8. FLOATING WISHLIST / ORDER LIST PANEL (Bottom Bar)
+       ------------------------------------------------------------- */
+    .floating-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 448px;
+      height: 60px;
+      background: rgba(12, 23, 34, 0.9);
+      border: 1px solid var(--color-accent);
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), var(--shadow-gold);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px 0 24px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 20px);
+    }
+
+    .floating-bar.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .floating-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wishlist-icon-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .wishlist-icon-wrapper svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--color-accent);
+    }
+
+    .wishlist-count-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: var(--color-text-main);
+      color: var(--color-bg);
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-accent);
+    }
+
+    .floating-bar-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .floating-bar-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text-main);
+      letter-spacing: 0.5px;
+    }
+
+    .floating-bar-sub {
+      font-size: 0.72rem;
+      color: var(--color-text-secondary);
+    }
+
+    .floating-bar-action {
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(197, 160, 89, 0.3);
+      transition: var(--transition-fast);
+    }
+
+    .floating-bar:active .floating-bar-action {
+      transform: scale(0.95);
+      background-color: var(--color-accent-hover);
+    }
+
+    /* -------------------------------------------------------------
+       9. PREMIUM DRAWERS & SHEET INTERFACE (Slide-up sheets)
+       ------------------------------------------------------------- */
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease;
+    }
+
+    .drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .bottom-drawer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translate(-50%, 100%);
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      background: var(--color-bg);
+      border-top: 1.5px solid var(--color-accent);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      z-index: 1001;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bottom-drawer.active {
+      transform: translate(-50%, 0);
+    }
+
+    /* Handle Bar */
+    .drawer-handle {
+      width: 40px;
+      height: 4px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      margin: 12px auto;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .drawer-header {
+      padding: 0 24px 16px 24px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+
+    .drawer-header-title {
+      font-size: 1.4rem;
+      color: var(--color-text-main);
+      font-weight: 600;
+      max-width: 80%;
+    }
+
+    .drawer-header-price {
+      font-family: var(--font-headings);
+      font-size: 1.4rem;
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    .drawer-close {
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: none;
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .drawer-close:active {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--color-accent);
+    }
+
+    .drawer-close svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .drawer-body {
+      overflow-y: auto;
+      padding: 24px;
+      flex-grow: 1;
+    }
+
+    .drawer-footer {
+      padding: 16px 24px 24px 24px;
+      border-top: 1px solid rgba(197, 160, 89, 0.1);
+      background: rgba(12, 23, 34, 0.5);
+      flex-shrink: 0;
+    }
+
+    .drawer-primary-btn {
+      width: 100%;
+      height: 52px;
+      background: var(--color-accent);
+      color: var(--color-bg);
+      border: none;
+      border-radius: 26px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+      transition: var(--transition-smooth);
+    }
+
+    .drawer-primary-btn:active {
+      transform: scale(0.97);
+      background: var(--color-accent-hover);
+    }
+
+    .drawer-primary-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Detail Drawer Specifics */
+    .detail-item-desc {
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .detail-meta-group {
+      margin-bottom: 20px;
+    }
+
+    .detail-meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .detail-meta-value {
+      font-size: 0.9rem;
+      color: var(--color-text-main);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .allergen-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .allergen-pill-item {
+      background: rgba(197, 160, 89, 0.08);
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      color: var(--color-accent);
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* Selections Wishlist Drawer Specifics */
+    .wishlist-header-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding-top: 10px;
+    }
+
+    .clear-wishlist-btn {
+      background: transparent;
+      border: none;
+      color: var(--color-text-secondary);
+      font-size: 0.75rem;
+      font-family: var(--font-body);
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .wishlist-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .wishlist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: rgba(18, 30, 43, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+    }
+
+    .wishlist-item-info {
+      display: flex;
+      flex-direction: column;
+      max-width: 65%;
+    }
+
+    .wishlist-item-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text-main);
+    }
+
+    .wishlist-item-price {
+      font-size: 0.85rem;
+      color: var(--color-accent);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .wishlist-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wishlist-remove-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(235, 87, 87, 0.1);
+      border: 1px solid rgba(235, 87, 87, 0.2);
+      color: #eb5757;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .wishlist-remove-btn:active {
+      transform: scale(0.9);
+      background: rgba(235, 87, 87, 0.2);
+    }
+
+    .wishlist-remove-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .wishlist-total-container {
+      margin-top: 20px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wishlist-total-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+
+    .wishlist-total-price {
+      font-family: var(--font-headings);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .wishlist-empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--color-text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wishlist-empty-state svg {
+      width: 40px;
+      height: 40px;
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.15);
+      stroke-width: 1.5;
+    }
+
+    /* -------------------------------------------------------------
+       10. FOOTER & COMPLIANCE
+       ------------------------------------------------------------- */
+    .menu-footer {
+      padding: 40px 24px;
+      background-color: #040a10;
+      text-align: center;
+      border-top: 1px solid rgba(197, 160, 89, 0.08);
+      margin-top: auto;
+    }
+
+    .footer-logo {
+      width: 40px;
+      height: 40px;
+      fill: rgba(197, 160, 89, 0.6);
+      margin-bottom: 12px;
+    }
+
+    .footer-text {
+      font-size: 0.72rem;
+      color: var(--color-text-secondary);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .footer-highlight {
+      color: var(--color-accent);
+      font-weight: 500;
+    }
+
+    /* -------------------------------------------------------------
+       11. KEYFRAME ANIMATIONS
+       ------------------------------------------------------------- */
+    @keyframes zoomIn {
+      0% {
+        transform: scale(1.02);
+      }
+      100% {
+        transform: scale(1.08);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Toast Notification */
+    .toast-notif {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translate(-50%, -40px);
+      background: rgba(12, 23, 34, 0.95);
+      border: 1px solid var(--color-accent);
+      color: var(--color-text-main);
+      padding: 10px 20px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-soft), var(--shadow-gold);
+      font-size: 0.8rem;
+      font-weight: 500;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast-notif.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .toast-notif svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--color-accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Wrapper (Mobile Width Cap) -->
+  <div class="app-container">
+
+    <!-- Top floating overlay button (Simulated Info or Language switcher) -->
+    <div class="top-actions">
+      <div class="action-btn-circle" id="btn-info" aria-label="Restaurant Bilgileri" onclick="toggleInfo()">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+      </div>
+      <div class="action-btn-circle" id="btn-lang" aria-label="Language Switcher" onclick="toggleLang()">
+        <span style="font-size: 0.72rem; font-weight: 700; color: var(--color-accent);">EN</span>
+      </div>
+    </div>
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <img src="hero_seafood.png" alt="Deniz Restaurant Kuşadası Seafood Banner" class="hero-img">
+      <div class="hero-overlay">
+        <!-- Abstract Gold Crown/Wave Trident Logo Symbol -->
+        <svg class="hero-logo" viewBox="0 0 100 100">
+          <path d="M50 15 C 55 35, 65 40, 75 40 C 65 45, 55 50, 50 85 C 45 50, 35 45, 25 40 C 35 40, 45 35, 50 15 Z" />
+          <circle cx="50" cy="50" r="4" fill="var(--color-bg)" />
+          <path d="M50 85 A 35 35 0 0 1 15 50 A 35 35 0 0 1 50 15 L 50 18 A 32 32 0 0 0 18 50 A 32 32 0 0 0 50 82 Z" opacity="0.3" />
+        </svg>
+        <span class="restaurant-concept">Fine Dining Seafood</span>
+        <h1 class="restaurant-title">Deniz</h1>
+        <div class="restaurant-location">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          Kuşadası
+        </div>
+        <div class="deco-divider"></div>
+      </div>
+    </header>
+
+    <!-- Sticky Navigation, Search, and Category scroll tabs -->
+    <div class="sticky-header-container">
+      <div class="search-filter-section">
+        <div class="search-wrapper">
+          <input type="text" class="search-input" id="search-box" placeholder="Menüde arama yapın..." oninput="handleSearchFilter()">
+          <svg class="search-icon-svg" viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Quick Filter Pills -->
+      <div class="filter-pills no-scrollbar" id="filters-container">
+        <div class="filter-pill active" onclick="setQuickFilter('all', this)">
+          Hepsi
+        </div>
+        <div class="filter-pill" onclick="setQuickFilter('chef', this)">
+          <svg style="width:12px; height:12px; fill:currentColor; margin-right:3px;" viewBox="0 0 24 24">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+          </svg>
+          Şefin Tavsiyesi
+        </div>
+        <div class="filter-pill" onclick="setQuickFilter('allergen-Glutensiz', this)">
+          Glutensiz
+        </div>
+        <div class="filter-pill" onclick="setQuickFilter('allergen-Deniz Ürünü', this)">
+          Deniz Ürünü
+        </div>
+      </div>
+
+      <!-- Categories Sticky Bar (Dynamic tabs generated from JS) -->
+      <nav class="categories-nav no-scrollbar" id="nav-tabs">
+        <!-- Rendered dynamically -->
+      </nav>
+    </div>
+
+    <!-- Main Menu Area -->
+    <main class="menu-content" id="menu-container">
+      <!-- Rendered dynamically from Javascript -->
+    </main>
+
+    <!-- Bottom Selections Floating Bar -->
+    <div class="floating-bar" id="selection-bar" onclick="openWishlist()">
+      <div class="floating-bar-info">
+        <div class="wishlist-icon-wrapper">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="wishlist-count-badge" id="selection-count">0</span>
+        </div>
+        <div class="floating-bar-text">
+          <span class="floating-bar-title">Seçtiklerim</span>
+          <span class="floating-bar-sub" id="selection-summary">...</span>
+        </div>
+      </div>
+      <div class="floating-bar-action">
+        Listem
+        <svg style="width:14px; height:14px; fill:currentColor;" viewBox="0 0 24 24">
+          <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="menu-footer">
+      <svg class="footer-logo" viewBox="0 0 100 100">
+        <path d="M50 15 C 55 35, 65 40, 75 40 C 65 45, 55 50, 50 85 C 45 50, 35 45, 25 40 C 35 40, 45 35, 50 15 Z" />
+      </svg>
+      <div class="footer-text">DENİZ RESTAURANT • KUŞADASI</div>
+      <div class="footer-text" style="opacity: 0.5; font-size: 0.65rem;">
+        Fiyatlara KDV dahildir. • Servis ücreti dâhil değildir.<br>
+        Herhangi bir gıda alerjiniz varsa lütfen garsonunuza bilgi veriniz.
+      </div>
+      <div class="deco-divider" style="margin-top: 16px; opacity: 0.3;"></div>
+      <div class="footer-text" style="margin-top: 12px; font-size: 0.65rem; opacity: 0.4;">
+        © 2026 Deniz Kuşadası. Tüm hakları saklıdır.
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- -------------------------------------------------------------
+     DRAWERS & SHEET MODALS
+     ------------------------------------------------------------- -->
+  
+  <!-- General Backdrop Blur Overlay -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeAllDrawers()"></div>
+
+  <!-- Detail Drawer Sheet -->
+  <div class="bottom-drawer" id="detail-drawer">
+    <img id="detail-img" class="drawer-hero-img" src="" alt="Yemek Görseli">
+    <div class="drawer-handle" onclick="closeAllDrawers()"></div>
+    <button class="drawer-close" onclick="closeAllDrawers()" aria-label="Kapat">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/>
+      </svg>
+    </button>
+    <div class="drawer-header">
+      <h2 class="drawer-header-title" id="detail-name">Ege Otlu Ahtapot Carpaccio</h2>
+      <div class="drawer-header-price" id="detail-price">650 ₺</div>
+    </div>
+    <div class="drawer-body">
+      <p class="detail-item-desc" id="detail-desc">Sızma zeytinyağı, kapari çiçeği ve taze narenciye incileri ile.</p>
+      
+      <div class="detail-meta-group" id="detail-allergens-group">
+        <div class="detail-meta-label">Alerjenler / Bilgi</div>
+        <div class="allergen-pills" id="detail-allergens-list">
+          <span class="allergen-pill-item">Deniz Ürünü</span>
+        </div>
+      </div>
+
+      <div class="detail-meta-group" id="detail-pairing-group">
+        <div class="detail-meta-label">Şefin Şarap Uyumu Önerisi</div>
+        <div class="detail-meta-value" id="detail-pairing">Ege Narince veya Chardonnay</div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button class="drawer-primary-btn" id="detail-action-btn" onclick="toggleItemSelectionFromDetail()">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span>Seçtiklerime Ekle</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Wishlist/Selections Drawer Sheet -->
+  <div class="bottom-drawer" id="wishlist-drawer">
+    <div class="drawer-handle" onclick="closeAllDrawers()"></div>
+    <button class="drawer-close" onclick="closeAllDrawers()" aria-label="Kapat">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/>
+      </svg>
+    </button>
+    <div class="drawer-header" style="flex-direction: column; align-items: stretch; border-bottom: none; padding-bottom: 0;">
+      <div class="wishlist-header-actions">
+        <h2 class="drawer-header-title">Seçtiğim Lezzetler</h2>
+        <button class="clear-wishlist-btn" onclick="clearAllSelections()">Listeyi Temizle</button>
+      </div>
+      <p style="margin-top: 4px; font-size: 0.78rem;">Garsonumuza sipariş verirken bu sayfayı gösterebilirsiniz.</p>
+    </div>
+    <div class="drawer-body">
+      <div class="wishlist-items-list" id="wishlist-container">
+        <!-- Rendered from dynamic selections -->
+      </div>
+      
+      <div class="wishlist-total-container" id="wishlist-total-box">
+        <span class="wishlist-total-label">Tahmini Toplam</span>
+        <span class="wishlist-total-price" id="wishlist-total-price">0 ₺</span>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button class="drawer-primary-btn" onclick="closeAllDrawers()">
+        <span>Menüye Geri Dön</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Info Modal Sheet -->
+  <div class="bottom-drawer" id="info-drawer">
+    <div class="drawer-handle" onclick="closeAllDrawers()"></div>
+    <button class="drawer-close" onclick="closeAllDrawers()" aria-label="Kapat">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/>
+      </svg>
+    </button>
+    <div class="drawer-header">
+      <h2 class="drawer-header-title">Deniz Restaurant</h2>
+    </div>
+    <div class="drawer-body">
+      <div class="detail-meta-group">
+        <div class="detail-meta-label">Konsept</div>
+        <div class="detail-meta-value">Fine Dining Seafood & Gastronomi Deneyimi</div>
+      </div>
+      <div class="detail-meta-group">
+        <div class="detail-meta-label">Adres / Konum</div>
+        <div class="detail-meta-value">Atatürk Bulvarı, Yat Limanı Karşısı No: 42, Kuşadası / Aydın</div>
+      </div>
+      <div class="detail-meta-group">
+        <div class="detail-meta-label">Çalışma Saatleri</div>
+        <div class="detail-meta-value">Her gün 12:00 - 00:00 (Mutfak Kapanış 23:00)</div>
+      </div>
+      <div class="detail-meta-group">
+        <div class="detail-meta-label">Rezervasyon</div>
+        <div class="detail-meta-value" style="color: var(--color-accent); font-weight:600;">+90 (256) 614 XX XX</div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button class="drawer-primary-btn" onclick="closeAllDrawers()">
+        <span>Anlaşıldı</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notifier -->
+  <div class="toast-notif" id="toast-message">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+    </svg>
+    <span id="toast-text">Listeye eklendi</span>
+  </div>
+
+
+  <!-- -------------------------------------------------------------
+     12. DATABASE & VANILLA JAVASCRIPT LOGIC
+     ------------------------------------------------------------- -->
+  <script>
+    // 12.1 Menu Database Object
+    const menuData = {
+      restaurant_name: "Deniz",
+      location: "Kuşadası",
+      concept: "Fine Dining Seafood",
+      categories: [
+        {
+          category_id: "soguklar",
+          category_name: "Denizden Soğuk Dokunuşlar",
+          items: [
+            {
+              id: "cold-1",
+              name: "Ege Otlu Ahtapot Carpaccio",
+              price: "650 ₺",
+              price_val: 650,
+              description: "Sızma zeytinyağı, kapari çiçeği ve taze narenciye incileri ile.",
+              allergens: ["Deniz Ürünü", "Glutensiz"],
+              is_chef_recommend: true,
+              pairing: "Ege Narince veya Yerli Emir beyaz şarabı",
+              image: "ahtapot_carpaccio.png"
+            },
+            {
+              id: "cold-2",
+              name: "Kuşadası Karides Kokteyl",
+              price: "580 ₺",
+              price_val: 580,
+              description: "Avokado yatağında, hafif isli özel konyak sosuyla.",
+              allergens: ["Deniz Ürünü", "Kabuklu Deniz Canlısı"],
+              is_chef_recommend: false,
+              pairing: "Soğuk Chardonnay veya Sauvignon Blanc",
+              image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "cold-3",
+              name: "Geleneksel Lakerda",
+              price: "550 ₺",
+              price_val: 550,
+              description: "Kırmızı soğan turşusu, fesleğen yağı ve ekşi maya ekmek eşliğinde.",
+              allergens: ["Deniz Ürünü", "Gluten"],
+              is_chef_recommend: false,
+              pairing: "Geleneksel Yaş Üzüm Rakısı veya Roze Şarap",
+              image: "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "cold-4",
+              name: "İsli Somon Tartar",
+              price: "620 ₺",
+              price_val: 620,
+              description: "Krema, frenk soğanı ve çıtır kapari ile altın yaprak sunumu.",
+              allergens: ["Deniz Ürünü", "Süt Ürünü"],
+              is_chef_recommend: true,
+              pairing: "Köpüklü Brut Şarap veya Kalecik Karası Blanc de Noirs",
+              image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "cold-5",
+              name: "Buz Yatağında İstiridye",
+              price: "850 ₺",
+              price_val: 850,
+              description: "Şalot soğanlı mignonette sos ve taze limon eşliğinde.",
+              allergens: ["Deniz Ürünü", "Kabuklu Deniz Canlısı", "Glutensiz"],
+              is_chef_recommend: true,
+              pairing: "Prestijli Şampanya / Champagne",
+              image: "https://images.unsplash.com/photo-1553618551-fba689030290?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "cold-6",
+              name: "Deniz Levreği Ceviche",
+              price: "600 ₺",
+              price_val: 600,
+              description: "Zencefilli & kişnişli kaplan sütü marinasyonu, tatlı patates püresi ile.",
+              allergens: ["Deniz Ürünü", "Glutensiz"],
+              is_chef_recommend: true,
+              pairing: "Sauvignon Blanc veya Emir",
+              image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "cold-7",
+              name: "Avokadolu Kalamar Salata",
+              price: "480 ₺",
+              price_val: 480,
+              description: "Taze Ege yeşillikleri, avokado dilimleri ve hardal sosu eşliğinde.",
+              allergens: ["Deniz Ürünü"],
+              is_chef_recommend: false,
+              pairing: "Pinot Grigio veya Roze Şarap",
+              image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "cold-8",
+              name: "Mavi Yengeç Salatası",
+              price: "720 ₺",
+              price_val: 720,
+              description: "Mavi yengeç eti, yeşil elma julienleri, taze kişniş ve yuzu emülsiyonu.",
+              allergens: ["Deniz Ürünü", "Kabuklu Deniz Canlısı", "Glutensiz"],
+              is_chef_recommend: true,
+              pairing: "Kupaj Beyaz Şarap veya Şampanya",
+              image: "https://images.unsplash.com/photo-1551248429-40975aa4de74?auto=format&fit=crop&w=500&q=80"
+            }
+          ]
+        },
+        {
+          category_id: "atesin-lezzeti",
+          category_name: "Ateşin Lezzeti",
+          items: [
+            {
+              id: "hot-1",
+              name: "Kömür Ateşinde Kalamar Izgara",
+              price: "720 ₺",
+              price_val: 720,
+              description: "Kendi mürekkebinden yapılan aioli sos ve taze kekik ile.",
+              allergens: ["Deniz Ürünü", "Glutensiz"],
+              is_chef_recommend: true,
+              pairing: "Meşesiz Chablis veya Ege Bornova Misketi (Kuru)",
+              image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "hot-2",
+              name: "Taşköprü Sarımsaklı Karides Güveç",
+              price: "680 ₺",
+              price_val: 680,
+              description: "Karamelize sarımsak, saf tereyağı ve beyaz şarap çektirmesi.",
+              allergens: ["Deniz Ürünü", "Kabuklu Deniz Canlısı", "Süt Ürünü"],
+              is_chef_recommend: false,
+              pairing: "Gövdeli bir Chardonnay veya Narince",
+              image: "karides_guvec.png"
+            },
+            {
+              id: "hot-3",
+              name: "Asma Yaprağında Sardalya",
+              price: "450 ₺",
+              price_val: 450,
+              description: "Limon köpüğü ve taze baharatlar eşliğinde ızgaralanmış.",
+              allergens: ["Deniz Ürünü", "Glutensiz"],
+              is_chef_recommend: false,
+              pairing: "Ferahlatıcı bir Sauvignon Blanc",
+              image: "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "hot-4",
+              name: "Tereyağlı Deniz Tarağı (Scallops)",
+              price: "850 ₺",
+              price_val: 850,
+              description: "Kuşkonmaz püresi ve beyaz trüf yağı damlaları ile.",
+              allergens: ["Deniz Ürünü", "Kabuklu Deniz Canlısı", "Süt Ürünü"],
+              is_chef_recommend: true,
+              pairing: "Kremamsı ve hafif meşeli bir Chardonnay",
+              image: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "hot-5",
+              name: "İsli Midye Tava",
+              price: "420 ₺",
+              price_val: 420,
+              description: "Hafif islendirilmiş midyeler, tarator sos ve çıtır rezene yaprakları ile.",
+              allergens: ["Deniz Ürünü", "Gluten"],
+              is_chef_recommend: false,
+              pairing: "Soğuk Yerel Bira veya Emir",
+              image: "https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "hot-6",
+              name: "Deniz Mahsullü Kokoreç",
+              price: "580 ₺",
+              price_val: 580,
+              description: "Kalamar, ahtapot ve karides kıyması, özel baharat harmanı ile briyoş ekmek yatağında.",
+              allergens: ["Deniz Ürünü", "Gluten"],
+              is_chef_recommend: true,
+              pairing: "Yaş Üzüm Rakısı veya Amber Bira",
+              image: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "hot-7",
+              name: "Mürekkep Balıklı Çıtır Tempura",
+              price: "520 ₺",
+              price_val: 520,
+              description: "Siyah tempura hamuruyla çıtırlaşmış sübye dilimleri, ev yapımı acılı wasabi mayonez ile.",
+              allergens: ["Deniz Ürünü", "Gluten", "Yumurta"],
+              is_chef_recommend: false,
+              pairing: "Yerli Kuru Roze veya Blonde Ale Bira",
+              image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=500&q=80"
+            }
+          ]
+        },
+        {
+          category_id: "derinlerin-asilleri",
+          category_name: "Derinlerin Asilleri",
+          items: [
+            {
+              id: "main-1",
+              name: "Kaya Tuzunda Levrek (İki Kişilik)",
+              price: "1.800 ₺",
+              price_val: 1800,
+              description: "Fırınlanmış taze kuşkonmaz ve şampanya sosu ile masada alevli sunum.",
+              allergens: ["Deniz Ürünü", "Glutensiz", "Süt Ürünü"],
+              is_chef_recommend: true,
+              pairing: "Zarif bir Sauvignon Blanc veya olgun bir Narince",
+              image: "levrek_tuzda.png"
+            },
+            {
+              id: "main-2",
+              name: "Trüf Aromalı Çıtır Hamsi",
+              price: "550 ₺",
+              price_val: 550,
+              description: "Badem ve mısır unu ile ince panelenmiş, trüflü patates püresi yatağında.",
+              allergens: ["Deniz Ürünü", "Gluten", "Kuruyemiş"],
+              is_chef_recommend: false,
+              pairing: "Soğuk yerel hafif gövdeli biralar veya Ege Emir",
+              image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "main-3",
+              name: "Şefin İmza Mezgiti",
+              price: "850 ₺",
+              price_val: 850,
+              description: "Karamelize rezene ve safranlı risotto eşliğinde.",
+              allergens: ["Deniz Ürünü", "Süt Ürünü"],
+              is_chef_recommend: true,
+              pairing: "Gövdeli bir Viognier veya Hafif Öküzgözü kırmızı şarap",
+              image: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "main-4",
+              name: "Izgara Deniz Kereviti",
+              price: "2.100 ₺",
+              price_val: 2100,
+              description: "Taze baharatlı tereyağı ve sarımsak konfi ile.",
+              allergens: ["Deniz Ürünü", "Kabuklu Deniz Canlısı", "Süt Ürünü"],
+              is_chef_recommend: true,
+              pairing: "Kaliteli Fransız Şampanyası",
+              image: "https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "main-5",
+              name: "Fırınlanmış Somon Madalyon",
+              price: "950 ₺",
+              price_val: 950,
+              description: "Yabani pirinç ve portakallı teriyaki sos eşliğinde.",
+              allergens: ["Deniz Ürünü", "Soya", "Gluten"],
+              is_chef_recommend: false,
+              pairing: "Hafif soğutulmuş Pinot Noir / Kırmızı Şarap",
+              image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "main-6",
+              name: "Izgara Kalkan Dilimi",
+              price: "1.450 ₺",
+              price_val: 1450,
+              description: "Sote körpe ıspanak, limon-kapari sosu ve fırınlanmış bebek patates ile.",
+              allergens: ["Deniz Ürünü", "Süt Ürünü"],
+              is_chef_recommend: true,
+              pairing: "Olgun Ege Narince veya Chardonnay",
+              image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "main-7",
+              name: "Siyah Mürekkepli Linguine",
+              price: "780 ₺",
+              price_val: 780,
+              description: "Sarımsak, beyaz şarap, taze çeri domatesler ve jumbo karidesler ile.",
+              allergens: ["Deniz Ürünü", "Gluten"],
+              is_chef_recommend: false,
+              pairing: "İtalyan Soave veya Sauvignon Blanc",
+              image: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "main-8",
+              name: "Deniz Mahsulleri Paella (İki Kişilik)",
+              price: "2.200 ₺",
+              price_val: 2200,
+              description: "Safranlı İspanyol pirinci, ıstakoz kuyruğu, kum midyesi, kalamar ve karides taneleri ile.",
+              allergens: ["Deniz Ürünü", "Kabuklu Deniz Canlısı", "Glutensiz"],
+              is_chef_recommend: true,
+              pairing: "Kuru Roze veya soğuk Albarino",
+              image: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "main-9",
+              name: "Kömürde Fener Balığı Şiş",
+              price: "1.100 ₺",
+              price_val: 1100,
+              description: "Taze defne yaprağı ve narenciye yağında marine edilmiş fener balığı lokmaları, çeri domates eşliğinde.",
+              allergens: ["Deniz Ürünü", "Glutensiz"],
+              is_chef_recommend: false,
+              pairing: "Ege Narince veya Roze Grenache",
+              image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=500&q=80"
+            }
+          ]
+        },
+        {
+          category_id: "tatlilar",
+          category_name: "Tatlı Kapanışlar",
+          items: [
+            {
+              id: "dessert-1",
+              name: "Tahinli Sufle",
+              price: "350 ₺",
+              price_val: 350,
+              description: "Sakızlı dondurma ve kavrulmuş susam ile.",
+              allergens: ["Susam", "Süt Ürünü", "Gluten", "Yumurta"],
+              is_chef_recommend: true,
+              pairing: "Geç Hasat Bornova Misketi tatlı şarabı veya Espresso",
+              image: "tahinli_sufle.png"
+            },
+            {
+              id: "dessert-2",
+              name: "Bodrum Limonu Sorbe",
+              price: "250 ₺",
+              price_val: 250,
+              description: "Taze nane yaprakları ile ferahlatıcı damağı temizleyen dokunuş.",
+              allergens: ["Glutensiz", "Vegan"],
+              is_chef_recommend: false,
+              pairing: "Limoncello veya Prosecco köpüğü",
+              image: "https://images.unsplash.com/photo-1505394033641-4edc6bc9d8de?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "dessert-3",
+              name: "San Sebastian (Antep Fıstıklı)",
+              price: "320 ₺",
+              price_val: 320,
+              description: "Akışkan fırınlanmış cheesecake, sıcak Antep fıstığı kreması dökümü ile.",
+              allergens: ["Süt Ürünü", "Gluten", "Yumurta", "Kuruyemiş"],
+              is_chef_recommend: true,
+              pairing: "Duble Türk Kahvesi",
+              image: "https://images.unsplash.com/photo-1524351199679-46cddf530c04?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "dessert-4",
+              name: "Damla Sakızlı Saray Sütlacı",
+              price: "280 ₺",
+              price_val: 280,
+              description: "Kavrulmuş Giresun fındığı ve yenilebilir altın yaprak ile.",
+              allergens: ["Süt Ürünü", "Kuruyemiş", "Glutensiz"],
+              is_chef_recommend: false,
+              pairing: "Türk Çayı veya Espresso Macchiato",
+              image: "https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+              id: "dessert-5",
+              name: "Lavantalı Krem Karamel",
+              price: "280 ₺",
+              price_val: 280,
+              description: "Organik lavanta ile demlenmiş fırın krem karamel, taze orman meyveleri ve çıtır çıtır milföy yaprağı ile.",
+              allergens: ["Süt Ürünü", "Yumurta", "Gluten"],
+              is_chef_recommend: false,
+              pairing: "Hafif Tatlı Muscat veya Kakao Kokteyli",
+              image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=80"
+            }
+          ]
+        }
+      ]
+    };
+
+
+    // 12.2 State Management
+    let selections = JSON.parse(localStorage.getItem('deniz_menu_selections')) || [];
+    let currentFilter = 'all'; // 'all', 'chef', 'allergen-X'
+    let currentSearch = '';
+    let selectedDetailItem = null;
+
+    // 12.3 DOM Elements
+    const menuContainer = document.getElementById('menu-container');
+    const navTabs = document.getElementById('nav-tabs');
+    const selectionBar = document.getElementById('selection-bar');
+    const selectionCount = document.getElementById('selection-count');
+    const selectionSummary = document.getElementById('selection-summary');
+    const toastMessage = document.getElementById('toast-message');
+    const toastText = document.getElementById('toast-text');
+    
+    // Drawers
+    const drawerOverlay = document.getElementById('drawer-overlay');
+    const detailDrawer = document.getElementById('detail-drawer');
+    const wishlistDrawer = document.getElementById('wishlist-drawer');
+    const infoDrawer = document.getElementById('info-drawer');
+
+    // 12.4 App Initializer
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNavTabs();
+      renderMenu();
+      updateSelectionBar();
+      setupScrollspy();
+    });
+
+    // 12.5 Render Navigation Category Tabs
+    function renderNavTabs() {
+      navTabs.innerHTML = '';
+      menuData.categories.forEach((cat, index) => {
+        const tab = document.createElement('a');
+        tab.href = `#${cat.category_id}`;
+        tab.className = `category-tab ${index === 0 ? 'active' : ''}`;
+        tab.textContent = cat.category_name;
+        tab.setAttribute('data-target', cat.category_id);
+        
+        // Custom click handler for smooth scrolling
+        tab.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = tab.getAttribute('data-target');
+          const element = document.getElementById(targetId);
+          if (element) {
+            const offset = 110;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - offset;
+            
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+            
+            // Set active visually immediately
+            document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+          }
+        });
+        
+        navTabs.appendChild(tab);
+      });
+    }
+
+    // 12.6 Dynamic Menu Renderer with Filtering
+    function renderMenu() {
+      menuContainer.innerHTML = '';
+      let visibleCategoriesCount = 0;
+
+      menuData.categories.forEach(category => {
+        // Filter items in category
+        const filteredItems = category.items.filter(item => {
+          // Search box filter
+          const matchesSearch = item.name.toLowerCase().includes(currentSearch.toLowerCase()) || 
+                                item.description.toLowerCase().includes(currentSearch.toLowerCase());
+          
+          if (!matchesSearch) return false;
+
+          // Quick filter pills
+          if (currentFilter === 'all') return true;
+          if (currentFilter === 'chef') return item.is_chef_recommend;
+          if (currentFilter.startsWith('allergen-')) {
+            const targetAllergen = currentFilter.replace('allergen-', '');
+            return item.allergens.includes(targetAllergen);
+          }
+          return true;
+        });
+
+        if (filteredItems.length === 0) return; // Skip rendering category if empty
+        visibleCategoriesCount++;
+
+        // Category wrapper
+        const section = document.createElement('section');
+        section.id = category.category_id;
+        section.className = 'category-section';
+
+        // Header
+        const header = document.createElement('div');
+        header.className = 'category-header';
+        
+        const title = document.createElement('h2');
+        title.className = 'category-title';
+        title.textContent = category.category_name;
+        
+        const line = document.createElement('div');
+        line.className = 'category-line';
+        
+        header.appendChild(title);
+        header.appendChild(line);
+        section.appendChild(header);
+
+        // List
+        const list = document.createElement('div');
+        list.className = 'menu-items-list';
+
+        // Add items to list
+        filteredItems.forEach(item => {
+          const itemCard = document.createElement('div');
+          itemCard.className = 'menu-item';
+          itemCard.setAttribute('onclick', `openItemDetails('${category.category_id}', '${item.id}', event)`);
+
+          const isSelected = selections.includes(item.id);
+
+          // Main Flex row to hold Text on left, and optional Thumbnail on right
+          const itemRow = document.createElement('div');
+          itemRow.className = 'menu-item-row';
+
+          // Left block holding text contents
+          const itemText = document.createElement('div');
+          itemText.className = 'menu-item-text';
+
+          // Header (Name ... Dotted Leader ... Price)
+          const itemHeader = document.createElement('div');
+          itemHeader.className = 'menu-item-header';
+          
+          const nameSpan = document.createElement('h3');
+          nameSpan.className = 'menu-item-name';
+          nameSpan.textContent = item.name;
+          
+          const leaderSpan = document.createElement('span');
+          leaderSpan.className = 'menu-item-leader';
+          
+          const priceSpan = document.createElement('span');
+          priceSpan.className = 'menu-item-price';
+          priceSpan.textContent = item.price;
+
+          itemHeader.appendChild(nameSpan);
+          itemHeader.appendChild(leaderSpan);
+          itemHeader.appendChild(priceSpan);
+          itemText.appendChild(itemHeader);
+
+          // Description
+          const descPara = document.createElement('p');
+          descPara.className = 'menu-item-description';
+          descPara.textContent = item.description;
+          itemText.appendChild(descPara);
+
+          itemRow.appendChild(itemText);
+
+          // Optional Thumbnail image on right
+          if (item.image) {
+            const thumbImg = document.createElement('img');
+            thumbImg.className = 'menu-item-thumbnail';
+            thumbImg.src = item.image;
+            thumbImg.alt = item.name;
+            itemRow.appendChild(thumbImg);
+          }
+
+          itemCard.appendChild(itemRow);
+
+          // Badges and actions row
+          const itemFooter = document.createElement('div');
+          itemFooter.className = 'menu-item-footer';
+
+
+          const badgesBox = document.createElement('div');
+          badgesBox.className = 'badges-container';
+
+          if (item.is_chef_recommend) {
+            const chefBadge = document.createElement('span');
+            chefBadge.className = 'badge badge-chef';
+            chefBadge.innerHTML = `
+              <svg style="width:10px; height:10px; fill:currentColor;" viewBox="0 0 24 24">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+              </svg>
+              Şefin Önerisi
+            `;
+            badgesBox.appendChild(chefBadge);
+          }
+
+          // Render first allergen badge for neatness
+          if (item.allergens && item.allergens.length > 0) {
+            const limit = Math.min(item.allergens.length, 2);
+            for (let i = 0; i < limit; i++) {
+              const allergenBadge = document.createElement('span');
+              allergenBadge.className = 'badge badge-allergen';
+              allergenBadge.textContent = item.allergens[i];
+              badgesBox.appendChild(allergenBadge);
+            }
+          }
+
+          itemFooter.appendChild(badgesBox);
+          itemCard.appendChild(itemFooter);
+
+          // Wishlist Action Bookmark Circle Button
+          const selectBtn = document.createElement('button');
+          selectBtn.className = `select-item-btn ${isSelected ? 'selected' : ''}`;
+          selectBtn.setAttribute('aria-label', isSelected ? 'Seçimi Kaldır' : 'Listeye Ekle');
+          selectBtn.setAttribute('onclick', `toggleItemSelection('${item.id}', event)`);
+          selectBtn.innerHTML = `
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          `;
+          itemCard.appendChild(selectBtn);
+
+          list.appendChild(itemCard);
+        });
+
+        section.appendChild(list);
+        menuContainer.appendChild(section);
+      });
+
+      // No results check
+      if (visibleCategoriesCount === 0) {
+        const noResults = document.createElement('div');
+        noResults.className = 'no-results-state';
+        noResults.innerHTML = `
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+          <h3>Arama kriterine uygun lezzet bulunamadı</h3>
+          <p>Lütfen aramanızı düzeltin veya filtreleri temizleyin.</p>
+        `;
+        menuContainer.appendChild(noResults);
+      }
+    }
+
+    // 12.7 Scrollspy Category Active Tabs Updater
+    function setupScrollspy() {
+      window.addEventListener('scroll', () => {
+        const sections = document.querySelectorAll('.category-section');
+        const scrollPosition = window.scrollY + 150; // offset
+
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+          const sectionId = section.getAttribute('id');
+
+          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+            // Remove active from all tabs
+            document.querySelectorAll('.category-tab').forEach(tab => {
+              tab.classList.remove('active');
+              if (tab.getAttribute('data-target') === sectionId) {
+                tab.classList.add('active');
+                
+                // Keep active tab scrolled in view horizontally
+                const navContainer = document.getElementById('nav-tabs');
+                const tabOffsetLeft = tab.offsetLeft;
+                const tabWidth = tab.offsetWidth;
+                const containerWidth = navContainer.offsetWidth;
+                
+                navContainer.scrollTo({
+                  left: tabOffsetLeft - (containerWidth / 2) + (tabWidth / 2),
+                  behavior: 'smooth'
+                });
+              }
+            });
+          }
+        });
+      });
+    }
+
+    // 12.8 Search Event
+    function handleSearchFilter() {
+      const searchBox = document.getElementById('search-box');
+      currentSearch = searchBox.value.trim();
+      renderMenu();
+    }
+
+    // 12.9 Quick Filter Pill Switcher
+    function setQuickFilter(filterType, element) {
+      // Manage visually active classes
+      document.querySelectorAll('.filter-pill').forEach(pill => pill.classList.remove('active'));
+      element.classList.add('active');
+
+      currentFilter = filterType;
+      renderMenu();
+    }
+
+    // 12.10 Selection Heart / Wishlist Toggle Manager
+    function toggleItemSelection(itemId, event) {
+      if (event) {
+        event.stopPropagation(); // Stop trigger of modal popup details
+      }
+
+      const index = selections.indexOf(itemId);
+      let isAdding = false;
+
+      if (index === -1) {
+        selections.push(itemId);
+        isAdding = true;
+      } else {
+        selections.splice(index, 1);
+      }
+
+      // Save state
+      localStorage.setItem('deniz_menu_selections', JSON.stringify(selections));
+      
+      // Update UI components
+      updateSelectionBar();
+      
+      // Toggle card bookmark styling dynamically without complete re-render
+      const btns = document.querySelectorAll(`.select-item-btn`);
+      btns.forEach(btn => {
+        // Find if button corresponds to this itemId
+        const card = btn.closest('.menu-item');
+        if (card) {
+          const onclickAttr = card.getAttribute('onclick');
+          if (onclickAttr && onclickAttr.includes(`'${itemId}'`)) {
+            if (isAdding) {
+              btn.classList.add('selected');
+              btn.setAttribute('aria-label', 'Seçimi Kaldır');
+            } else {
+              btn.classList.remove('selected');
+              btn.setAttribute('aria-label', 'Listeye Ekle');
+            }
+          }
+        }
+      });
+
+      // Show feedback toast
+      if (isAdding) {
+        const item = findItemById(itemId);
+        showToast(`"${item.name}" listeye eklendi`);
+      } else {
+        const item = findItemById(itemId);
+        showToast(`"${item.name}" listeden çıkarıldı`);
+      }
+    }
+
+    // Helper: Find item object by ID
+    function findItemById(itemId) {
+      for (const category of menuData.categories) {
+        const item = category.items.find(i => i.id === itemId);
+        if (item) return item;
+      }
+      return null;
+    }
+
+    // 12.11 Selections Bottom bar UI Updater
+    function updateSelectionBar() {
+      const count = selections.length;
+      selectionCount.textContent = count;
+
+      if (count > 0) {
+        selectionBar.classList.add('visible');
+        
+        // Generate minor preview
+        const firstItem = findItemById(selections[count - 1]);
+        if (firstItem) {
+          if (count === 1) {
+            selectionSummary.textContent = `${firstItem.name}`;
+          } else {
+            selectionSummary.textContent = `${firstItem.name} ve ${count - 1} diğer lezzet`;
+          }
+        }
+      } else {
+        selectionBar.classList.remove('visible');
+      }
+    }
+
+    // 12.12 Open Detailed Item View Bottom Sheet Drawer
+    function openItemDetails(categoryId, itemId, event) {
+      // Avoid modal if clicked exactly on the select button or its children
+      if (event && (event.target.closest('.select-item-btn') || event.target.closest('.wishlist-remove-btn'))) {
+        return;
+      }
+
+      const item = findItemById(itemId);
+      if (!item) return;
+
+      selectedDetailItem = item;
+
+      // Populate elements
+      document.getElementById('detail-name').textContent = item.name;
+      document.getElementById('detail-price').textContent = item.price;
+      document.getElementById('detail-desc').textContent = item.description;
+
+      // Drawer Hero Image
+      const detailImg = document.getElementById('detail-img');
+      if (item.image) {
+        detailImg.src = item.image;
+        detailImg.style.display = 'block';
+      } else {
+        detailImg.style.display = 'none';
+        detailImg.src = '';
+      }
+
+      // Allergens
+      const allergensList = document.getElementById('detail-allergens-list');
+      const allergensGroup = document.getElementById('detail-allergens-group');
+      allergensList.innerHTML = '';
+      
+      if (item.allergens && item.allergens.length > 0) {
+        allergensGroup.style.display = 'block';
+        item.allergens.forEach(aller => {
+          const pill = document.createElement('span');
+          pill.className = 'allergen-pill-item';
+          pill.textContent = aller;
+          allergensList.appendChild(pill);
+        });
+      } else {
+        allergensGroup.style.display = 'none';
+      }
+
+      // Pairing recommendation
+      const pairingGroup = document.getElementById('detail-pairing-group');
+      const pairingVal = document.getElementById('detail-pairing');
+      if (item.pairing) {
+        pairingGroup.style.display = 'block';
+        pairingVal.textContent = item.pairing;
+      } else {
+        pairingGroup.style.display = 'none';
+      }
+
+      // Action button text and styling based on state
+      updateDetailDrawerBtnState();
+
+      // Open drawer animations
+      openDrawer(detailDrawer);
+    }
+
+
+    function updateDetailDrawerBtnState() {
+      const btn = document.getElementById('detail-action-btn');
+      const iconSpan = btn.querySelector('svg');
+      const textSpan = btn.querySelector('span');
+
+      const isSelected = selections.includes(selectedDetailItem.id);
+      if (isSelected) {
+        btn.style.backgroundColor = '#eb5757';
+        btn.style.boxShadow = '0 4px 15px rgba(235, 87, 87, 0.3)';
+        textSpan.textContent = 'SEÇİMLERİMDEN ÇIKAR';
+        btn.style.color = '#FFF';
+      } else {
+        btn.style.backgroundColor = 'var(--color-accent)';
+        btn.style.boxShadow = '0 4px 15px rgba(197, 160, 89, 0.3)';
+        textSpan.textContent = 'SEÇTİKLERİME EKLE';
+        btn.style.color = 'var(--color-bg)';
+      }
+    }
+
+    // Toggle Selection from detailed view button
+    function toggleItemSelectionFromDetail() {
+      if (selectedDetailItem) {
+        toggleItemSelection(selectedDetailItem.id);
+        updateDetailDrawerBtnState();
+        
+        // Re-render menu item cards to keep bookmarks updated
+        renderMenu();
+      }
+    }
+
+    // 12.13 Selections List Drawer Generator
+    function openWishlist() {
+      const container = document.getElementById('wishlist-container');
+      const totalBox = document.getElementById('wishlist-total-box');
+      const totalPriceVal = document.getElementById('wishlist-total-price');
+      
+      container.innerHTML = '';
+      let sum = 0;
+
+      if (selections.length === 0) {
+        totalBox.style.display = 'none';
+        container.innerHTML = `
+          <div class="wishlist-empty-state">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <p>Seçim listeniz şu anda boş.</p>
+            <p style="font-size:0.75rem; opacity:0.6;">Menüdeki kalpli simgelere dokunarak listenizi oluşturabilirsiniz.</p>
+          </div>
+        `;
+      } else {
+        totalBox.style.display = 'flex';
+        selections.forEach(itemId => {
+          const item = findItemById(itemId);
+          if (item) {
+            sum += item.price_val;
+
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'wishlist-item';
+
+            itemDiv.innerHTML = `
+              <div class="wishlist-item-info">
+                <span class="wishlist-item-name">${item.name}</span>
+                <span class="wishlist-item-price">${item.price}</span>
+              </div>
+              <div class="wishlist-item-actions">
+                <button class="wishlist-remove-btn" onclick="removeItemFromWishlist('${item.id}')" aria-label="Listeden Kaldır">
+                  <svg viewBox="0 0 24 24">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+            `;
+            container.appendChild(itemDiv);
+          }
+        });
+        totalPriceVal.textContent = `${sum.toLocaleString('tr-TR')} ₺`;
+      }
+
+      openDrawer(wishlistDrawer);
+    }
+
+    // Delete single item from wishlist view
+    function removeItemFromWishlist(itemId) {
+      toggleItemSelection(itemId);
+      
+      // Re-populate and update the selections drawer in real time
+      openWishlist();
+      
+      // Also update background main list card indicators
+      renderMenu();
+    }
+
+    // Clear whole wishlist selections
+    function clearAllSelections() {
+      if (confirm('Seçtiğiniz tüm lezzetler listenizden temizlenecektir. Emin misiniz?')) {
+        selections = [];
+        localStorage.setItem('deniz_menu_selections', JSON.stringify(selections));
+        updateSelectionBar();
+        renderMenu();
+        openWishlist(); // Redraw empty state
+        showToast('Listeniz temizlendi');
+      }
+    }
+
+    // 12.14 Info Modal control
+    function toggleInfo() {
+      openDrawer(infoDrawer);
+    }
+
+    // 12.15 Simulated language toggle
+    function toggleLang() {
+      const btn = document.getElementById('btn-lang');
+      const text = btn.innerText;
+      if (text === 'EN') {
+        btn.innerHTML = `<span style="font-size: 0.72rem; font-weight: 700; color: var(--color-accent);">TR</span>`;
+        showToast('English menu selected (Simulated)');
+      } else {
+        btn.innerHTML = `<span style="font-size: 0.72rem; font-weight: 700; color: var(--color-accent);">EN</span>`;
+        showToast('Türkçe menü seçildi');
+      }
+    }
+
+    // 12.16 Drawer Mechanics Helper Functions
+    function openDrawer(drawerElement) {
+      // Close other drawers first to be safe
+      closeAllDrawers(false);
+
+      drawerOverlay.classList.add('active');
+      drawerElement.classList.add('active');
+      
+      // Prevent body background scroll when modal open
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAllDrawers(hideOverlay = true) {
+      detailDrawer.classList.remove('active');
+      wishlistDrawer.classList.remove('active');
+      infoDrawer.classList.remove('active');
+      
+      if (hideOverlay) {
+        drawerOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // 12.17 Toast Feedback
+    let toastTimeout;
+    function showToast(message) {
+      clearTimeout(toastTimeout);
+      toastText.textContent = message;
+      toastMessage.classList.add('show');
+      toastTimeout = setTimeout(() => {
+        toastMessage.classList.remove('show');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
